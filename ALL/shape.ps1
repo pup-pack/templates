@@ -31,6 +31,8 @@ TOOLS: PowerShell inspects the local file system.
 SKILLS: PowerShell, scripting, project structure,
         file-system navigation, and technical communication.
 
+OBS: Displays paths relative to the project root.
+OBS: Uses forward slashes for cross-platform consistency.
 OBS: Lists files and directories whether or not Git tracks them.
 OBS: Includes newly created files and empty directories.
 OBS: Excludes common generated, cached, and build directories.
@@ -163,14 +165,18 @@ Get-ChildItem -Path $projectRoot -Recurse -Force |
 
         -not $exclude
     } |
-    ForEach-Object {
+ForEach-Object {
         $relativePath = $_.FullName.Substring($projectRoot.Length).TrimStart('\', '/')
 
+        # WHY: Use concise, platform-independent relative paths.
+        $normalizedPath = $relativePath -replace '\\', '/'
+
+        # WHY: A trailing slash distinguishes directories from files.
         if ($_.PSIsContainer) {
-            ".\$relativePath\"
+            "$normalizedPath/"
         }
         else {
-            ".\$relativePath"
+            $normalizedPath
         }
     } |
     Sort-Object -Unique
