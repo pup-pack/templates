@@ -4,7 +4,7 @@
 ============================================================
 shape.ps1 (ALL-REPOS) - Show Project Shape
 ============================================================
-Updated: 2026-10-11
+Updated: 2026-11-28
 
 WHAT: A PowerShell script that lists the files and directories
       currently present in a project.
@@ -75,6 +75,7 @@ $excludedDirectories = @(
     "node_modules",
     "out",
     "site",
+    "target",
     "venv"
 )
 
@@ -94,7 +95,12 @@ $excludedDirectories = @(
 # CUSTOM: Add other generated asset directories when needed.
 
 $collapsedDirectories = @(
-    "docs/app/assets"
+    "docs/app/assets",
+    "input",
+    "input_small",
+    "input_swift",
+    "output",
+    "public/pkg"
 )
 
 
