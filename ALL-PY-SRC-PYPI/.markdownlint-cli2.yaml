@@ -3,7 +3,7 @@
 # ============================================================
 # Updated: 2026-12-04
 #
-# REQ: IMPORTANT - Remove any conflicting Markdown lint configurations before using this file.
+# REQ: Delete any other markdown configuration files to avoid conflicts.
 #
 # WHAT: Configures Markdown validation for published Python packages.
 #       YAML is a human-readable configuration file format.
@@ -38,16 +38,18 @@
 # CUSTOM: Adjust file exclusions and rules for project requirements.
 # ============================================================
 
-# ============================================================
-# === INPUTS ===
-# ============================================================
+# =================================
+# === INPUT GLOBS ===
+# =================================
 
 globs:
   - "**/*.md"
 
-# ============================================================
+
+# =================================
 # === IGNORES ===
-# ============================================================
+# =================================
+
 ignores:
   # WHY: Virtual environments and dependency trees are not authored Markdown.
   - ".venv/**"
@@ -88,11 +90,13 @@ ignores:
   - "**/CODEOWNERS"
   - "**/.github/CODEOWNERS"
 
-# ============================================================
-# === CONFIG ===
-# ============================================================
+
+# =================================
+# === CONFIG RULES ===
+# =================================
+
 config:
-  default: true # WHY: Enable default Markdown rules as the project baseline.
+  default: true # WHY: Enable the standard Markdown rules.
 
   # === Line length ===
 
@@ -108,11 +112,11 @@ config:
 
   # === Inline HTML ===
 
-  MD033: false # WHY: Markdown allows raw HTML; docs may need embeds, details, video, images, and custom layout.
+  MD033: false # WHY: Allow HTML embeds, details, video, images, and custom layouts.
 
-# ============================================================
-# === OVERRIDES (FILE-SPECIFIC)===
-# ============================================================
+# =================================
+# === OVERRIDES (FILE-SPECIFIC) ===
+# =================================
 
 overrides:
   # WHY: GitHub templates are Markdown fragments, not standalone documents.
@@ -123,4 +127,4 @@ overrides:
       - "**/ISSUE_TEMPLATE/**/*.md"
     combine: merge
     config:
-      MD041: false
+      MD041: false # WHY: Templates do not require a top-level heading.
