@@ -1,79 +1,51 @@
-#Requires -Version 5.1
+#Requires -Version 7.0
 
 <#
 ============================================================
-sit.ps1 (ALL-PY-REPOS) - Get Situated
+sit.ps1 (ALL-PY-SRC-REPOS)
 ============================================================
-Updated: 2026-10-11
+Updated: 2026-12-05
 
-WHAT: A PowerShell script that sets up, updates, and checks the
-      project's Python development environment.
-      PowerShell scripts use the .ps1 file extension.
+This is a PowerShell script for managing
+the development environment of the project.
 
-WHEN: Use when setting up a project or updating its development tools.
-      Running the script is optional.
+PowerShell (pwsh) is available for all major operating systems
+and is a popular terminal for developers.
 
-WHY: Professional projects use consistent tools and automated checks
-     to help ensure they work reliably across different computers.
-     This script provides a repeatable way to prepare the environment,
-     update dependencies, run Git hooks, and build documentation.
+To get situated, run this script in your PowerShell terminal:
 
-POWERSHELL: PowerShell is a command shell and scripting language.
-            Windows includes Windows PowerShell 5.1.
-            The newer PowerShell (pwsh) is free and cross-platform.
-            Windows, macOS, and Linux users can install pwsh.
+.\sit.ps1
 
-HOW: Open a PowerShell terminal in the project root and run:
-
-     .\sit.ps1
-
-TOOLS: uv manages Python versions and project dependencies.
-       prek runs automated Git hooks.
-       Zensical builds the project documentation website.
-
-SKILLS: PowerShell, scripting, Python environments, uv,
-        dependency management, Git hooks, project automation,
-        and documentation builds.
-
-OBS: Some commands update project files or delete generated files.
-     Review changes before committing them to Git.
-============================================================
 #>
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-Set-StrictMode -Version Latest
-$ErrorActionPreference = "Stop"
+function Invoke-Step {
+    param([scriptblock]$Cmd)
+    & $Cmd
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "FAILED (exit $LASTEXITCODE): $Cmd" -ForegroundColor Red
+        exit $LASTEXITCODE
+    }
+}
 
-# ============================================================
-# A) PYTHON ENVIRONMENT
-# Clean, update, install, synchronize, and audit dependencies.
-# ============================================================
+Invoke-Step { uv python install }
+Invoke-Step { uv lock --upgrade }
+Invoke-Step { uv sync }
+Invoke-Step { uv audit }
 
-uvx pup-clean --delete
-uv self update
-uv python install
-uv lock --upgrade
-uv sync
-uv audit
+# set up git hooks
+Invoke-Step {uvx prek install --force}
+Invoke-Step {uvx prek update}
 
-# ============================================================
-# B) GIT HOOKS
-# Install, update, and run automated project checks.
-# ============================================================
-
-uvx prek install --force
-uvx prek update
-git add -A
-uvx prek run --all-files
+# run git hooks (first pass may correct files)
+Invoke-Step { git add -A }
 uvx prek run --all-files
 
-# ============================================================
-# C) DOCUMENTATION
-# Build the professional project documentation website.
-# ============================================================
+# stage corrections and require a successful second pass
+Invoke-Step { git add -A }
+Invoke-Step { uvx prek run --all-files }
 
-uv run python -m zensical build
-
-Write-Host "All commands executed successfully."
+Write-Host "All commands executed successfully." -ForegroundColor Green
+Write-Host "Review all changes before pushing." -ForegroundColor Green
