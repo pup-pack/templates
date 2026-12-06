@@ -80,8 +80,10 @@ uvx gha-tools autoupdate --pin=all -s specific --write templates/workflows
 uvx zizmor@latest .github/ ALL/.github/ ALL-PY/.github/ ALL-PY-SRC/.github/ ALL-PY-SRC-PYPI/.github/ templates/workflows/
 # one informational/ignored and some suppressed are still fine
 
-# Validate CITATION and lint Markdown
+# Validate CITATION
 uvx cffconvert --validate
+
+# Recommended, requires Node.js
 npx markdownlint-cli2 --fix
 ```
 
