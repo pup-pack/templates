@@ -95,12 +95,16 @@ git push -u origin main
 
 ## Annotations
 
-[.annotations/annotations.md](./.annotations/annotations.md)
+[.annotations/annotations.md](.annotations/annotations.md)
+
+## Changelog
+
+[CHANGELOG.md](CHANGELOG.md)
 
 ## Citation
 
-[CITATION.cff](./CITATION.cff)
+[CITATION.cff](CITATION.cff)
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](LICENSE)
