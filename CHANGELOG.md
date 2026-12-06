@@ -53,8 +53,8 @@ Follow these steps exactly when creating a new release.
 ### Task 1. Update release metadata (manual edits)
 
 1.1. `CITATION.cff` - update `version` and `date-released`
-1.2. CHANGELOG.md: add section, move unreleased entries, update links
-1.3. Update the `Updated:` date in each template file you changed
+1.2. `CHANGELOG.md`: add section, move unreleased entries, update links
+1.3. Update the `Updated:` date in each template file changed
 
 ### Task 2. Update and Validate
 
@@ -89,15 +89,9 @@ npx markdownlint-cli2 --fix
 
 When a new layer adds a `.github/workflows` folder, add it to both lists above.
 
-Review the changes (especially action SHA changes), then:
-
-```shell
-git add .
-git commit -m "your message here"
-git push -u origin main
-```
-
 ### Task 3. Commit, push, tag
+
+Review the changes (especially action SHA changes), then:
 
 ```shell
 git add .
