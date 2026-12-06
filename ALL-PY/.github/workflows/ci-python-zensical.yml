@@ -1,7 +1,7 @@
 # ============================================================
 # .github/workflows/ci-python-zensical.yml (ALL-PY-REPOS)
 # ============================================================
-# Updated: 2026-10-24
+# Updated: 2026-12-06
 #
 # WHAT: A GitHub Actions workflow that automatically checks project quality.
 #       GitHub Actions is GitHub's built-in project automation service.
@@ -74,7 +74,7 @@ jobs:
         # WHY: Required so all subsequent steps can access repo files.
 
       - name: A2) Install uv (with caching and uv.lock awareness)
-        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
           # WHY: Cache uv-managed artifacts for faster subsequent runs.
@@ -119,6 +119,19 @@ jobs:
         run: uvx "validate-pyproject[all]" pyproject.toml
         # WHY: Catch malformed project metadata before downstream CI or release work.
 
+      - name: B2) Audit locked Python dependencies
+        id: dependency_audit
+        run: uv audit --frozen
+        continue-on-error: true
+        # WHY: Surface dependency advisories while allowing docs to run.
+        # OBS: Reproduce locally with uv audit --frozen.
+
+      - name: B3) Flag an unsuccessful dependency audit
+        if: steps.dependency_audit.outcome == 'failure'
+        run: echo "::warning::Dependency audit found an issue or could not complete. See B2."
+        # WHY: Provide a clear warning in the workflow logs if the dependency audit fails.
+        # OBS: This does not fail the workflow; it only surfaces the issue for review.
+
       # ============================================================
       # D) DOCS: Build documentation without deployment
       # ============================================================
@@ -127,7 +140,8 @@ jobs:
           if [ -f "zensical.toml" ]; then
             uv run python -m zensical build
           else
-            echo "No zensical.toml found; skipping docs build."
+            echo "::notice title=Docs build skipped::To build docs, add zensical.toml to the project root folder."
+            echo "Docs build skipped. To build docs, add zensical.toml to the project root folder." >> "$GITHUB_STEP_SUMMARY"
           fi
         # WHY: Confirm documentation builds without errors.
         # OBS: This workflow builds only; deployment is handled separately.

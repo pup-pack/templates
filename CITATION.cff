@@ -11,8 +11,8 @@ message: "If you use this work, please cite it using the metadata in CITATION.cf
 type: software
 
 title: "templates"
-version: "0.2.0"
-date-released: "2026-08-26"
+version: "0.1.0"
+date-released: "2026-12-06"
 
 authors:
   - family-names: Case

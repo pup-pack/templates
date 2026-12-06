@@ -1,7 +1,7 @@
 # ============================================================
 # zensical.toml (ALL-PY-REPOS)
 # ============================================================
-# Updated: 2026-10-24
+# Updated: 2026-12-06
 #
 # WHAT: A configuration file for building a professional project website.
 #       Zensical converts Markdown documentation into a navigable website.
@@ -70,12 +70,16 @@ social = [
 [project.markdown_extensions]
 admonition = {} # WHY: Allows shaded information blocks.
 md_in_html = {} # WHY: Allows Markdown inside HTML blocks.
+attr_list = {} # WHY: Allows attributes such as image width, e.g. ![alt](img.png){ width="300" }.
+pymdownx.tasklist = { custom_checkbox = true } # WHY: Renders "- [ ]" checklists as checkboxes.
 pymdownx.superfences = {} # WHY: Supports fenced code blocks with syntax highlighting.
 
 [project.theme]
 language = "en" # WHY: Sets the documentation and search language.
 
 features = [
+    "content.code.copy", # WHY: Copy button on code blocks so commands are pasted, not retyped.
+    "navigation.footer", # WHY: Previous/Next links at the bottom of each page.
     "navigation.expand", # WHY: Expandable navigation helps users find sections.
     "navigation.indexes", # WHY: Indexes provide an overview of documentation structure.
     "navigation.path", # WHY: Path navigation helps users understand location.
