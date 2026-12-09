@@ -7,6 +7,8 @@
 # dependency directories, virtual environments, caches, and build artifacts.
 # REQ: Markdown lint should check source documentation, not generated docs,
 # dependency trees, coverage output, or runtime artifacts.
+# REQ: Stricter than .markdownlint.jsonc (beginner repos), never in conflict:
+# anything allowed there for a real reason is allowed here too.
 #
 # Run with:
 # npx markdownlint-cli2 --fix
@@ -78,11 +80,17 @@ config:
 
   # === Document structure ===
 
+  MD024:
+    siblings_only: true # WHY: Allow repeated headings in different sections (e.g., CHANGELOG versions).
   MD025: false # WHY: Allow multiple top-level headings in README/docs/index style files.
 
   # === Inline HTML ===
 
   MD033: false # WHY: Markdown allows raw HTML; docs may need embeds, details, video, images, and custom layout.
+
+  # === Code blocks ===
+
+  MD046: false # WHY: Zensical !!! notes indent their text, which looks like an indented code block.
 
 # ============================================================
 # === OVERRIDES (FILE-SPECIFIC)===
