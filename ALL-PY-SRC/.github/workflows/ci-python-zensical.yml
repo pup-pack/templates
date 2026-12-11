@@ -69,7 +69,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false # WHY: Subsequent steps do not need Git credentials.
-        # WHY: Required so all subsequent steps can access repo files.
+          # WHY: Required so all subsequent steps can access repo files.
 
       - name: A2) Install uv (with caching)
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -99,15 +99,17 @@ jobs:
           fi
         # WHY: Version output makes CI logs easier to debug when tools change.
 
-      - name: A6) Run pre-commit on all files
-        run: uv run pre-commit run --all-files
+      - name: A6) Run repository git hooks on all files (prek)
+        run: uvx prek run --all-files
         # WHY: Run the same repository hygiene checks used locally.
+        # OBS: uvx runs prek independently of the project environment.
+        # OBS: prek reads the repository's prek.toml configuration.
         # OBS: A clean commit should already pass without file changes.
-        # OBS: Autofixing hooks may modify the ephemeral CI checkout.
-        #      If they do, pre-commit fails because the committed files
+        # OBS: Autofixing git hooks may modify the ephemeral CI checkout.
+        #      If they do, the git hook runner fails because the committed files
         #      were not already in their required final state.
-        # FIX: Run this command locally, review any autofixes, fix remaining
-        #      issues by hand, then git add, commit, and push again.
+        # FIX: Run uvx prek run --all-files locally, review any autofixes,
+        #      fix remaining issues by hand, then git add, commit, and push.
 
       # ============================================================
       # === STEPS: BASELINE CHECKS (NOT COVERED BY HOOKS) ===
@@ -122,7 +124,7 @@ jobs:
         continue-on-error: true
         # WHY: Catch type errors that Ruff does not check.
         # OBS: ty uses the installed project environment for analysis.
-        # OBS: Not included in pre-commit because it requires the full environment.
+        # OBS: Not included in git hooks because it requires the full environment.
         # OBS: continue-on-error keeps type checking non-blocking in this workflow.
 
       # ============================================================
@@ -133,7 +135,7 @@ jobs:
         run: uv run python -m pytest
         # WHY: Confirm all Python tests pass in a clean CI environment.
         # OBS: pytest config lives in pyproject.toml [tool.pytest.ini_options].
-        # OBS: Not included in pre-commit because tests can be slower.
+        # OBS: Not included in git hooks because tests can be slower.
 
       # ============================================================
       # === STEPS: DOCS BUILD, NO DEPLOYMENT ===
