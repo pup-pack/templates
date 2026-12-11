@@ -69,12 +69,12 @@ git update-git-for-windows
 
 # Update GitHub Actions and pin all action references to immutable SHAs.
 # Run once per workflow folder (this repo and every template layer).
-uvx gha-tools autoupdate --pin=all -s specific --write .github/workflows
-uvx gha-tools autoupdate --pin=all -s specific --write ALL/.github/workflows
-uvx gha-tools autoupdate --pin=all -s specific --write ALL-PY/.github/workflows
-uvx gha-tools autoupdate --pin=all -s specific --write ALL-PY-SRC/.github/workflows
-uvx gha-tools autoupdate --pin=all -s specific --write ALL-PY-SRC-PYPI/.github/workflows
-uvx gha-tools autoupdate --pin=all -s specific --write templates/workflows
+uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
+uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL/.github/workflows
+uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL-PY/.github/workflows
+uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL-PY-SRC/.github/workflows
+uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL-PY-SRC-PYPI/.github/workflows
+uvx gha-tools@latest autoupdate --pin=all -s specific --write templates/workflows
 
 # Then audit every workflow folder for security findings
 uvx zizmor@latest .github/ ALL/.github/ ALL-PY/.github/ ALL-PY-SRC/.github/ ALL-PY-SRC-PYPI/.github/ templates/workflows/
