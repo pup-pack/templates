@@ -1,7 +1,7 @@
 # ============================================================
 # .github/workflows/deploy-zensical.yml (ALL-PY-REPOS)
 # ============================================================
-# Updated: 2026-12-09
+# Updated: 2026-12-11
 #
 # WHAT: A GitHub Actions workflow that automatically publishes project documentation.
 #       GitHub Actions is GitHub's built-in project automation service.
@@ -32,8 +32,8 @@
 #        marimo (optional) publishes reactive Python notebooks with the docs.
 #
 # OBS: When pyproject.toml lists marimo, each marimo notebook is also
-#      published on the site (see step B3). No other setup is needed.
-# OBS: Repositories whose pyproject.toml does not list marimo skip step B3.
+#      published on the site (see step C1). No other setup is needed.
+# OBS: Repositories whose pyproject.toml does not list marimo skip step C1.
 # OBS: If .github/workflows/deploy-zensical-ga-ai.yml exists, that workflow
 #      publishes the site instead, and this workflow skips with a notice (A2).
 #      Each deploy workflow works on its own; neither waits for the other.
@@ -44,16 +44,29 @@
 # REQ: Deployment MUST use the committed uv.lock without updating it.
 # ============================================================
 
-# Name shown in the repo Actions tab.
+# ============================================================
+# === ACTIONS TAB NAME FOR THIS WORKFLOW ===
+# ============================================================
+
 name: Docs Deploy (Zensical)
+
+# ============================================================
+# === TRIGGER ON ===
+# ============================================================
 
 on:
   push:
     branches: [main] # WHY: Deploy docs on every push to GitHub branch `main`.
   workflow_dispatch: # WHY: Allow manual trigger from Actions tab.
 
+# ============================================================
+# === PERMISSIONS/CONCURRENCY/ENVIRONMENT ===
+# ============================================================
+
 permissions:
-  contents: read # WHY: Needed to checkout code.
+  # WHY: Establish least-privilege defaults.
+  # Jobs explicitly request additional permissions as needed.
+  contents: read
 
 concurrency:
   group: github-pages
@@ -66,13 +79,18 @@ env:
   PYTHONIOENCODING: "utf-8" # WHY: Consistent encoding across platforms.
   UV_FROZEN: "1" # WHY: Deployment MUST use uv.lock without updating it.
 
+# ============================================================
+# === JOBS ===
+# ============================================================
+
 jobs:
+
   # ============================================================
   # === JOB: BUILD DOCS ===
   # ============================================================
 
   build-docs:
-    name: Build Documentation site
+    name: build docs site
     runs-on: ubuntu-latest
     timeout-minutes: 30 # WHY: Fail fast if a step hangs unexpectedly.
     outputs:
@@ -85,14 +103,14 @@ jobs:
 
     steps:
       # ============================================================
-      # === A) ASSEMBLE: Checkout code and set up environment ===
+      # === STEPS: ASSEMBLE ===
       # ============================================================
 
       - name: A1) Checkout repository code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: false
-          # WHY: Required so all subsequent steps can access repo files.
+          persist-credentials: false # WHY: Subsequent steps do not need Git credentials.
+        # WHY: Required so all subsequent steps can access repo files.
 
       - name: A2) Check for zensical.toml and an alternative deploy
         id: docs_check
@@ -134,7 +152,7 @@ jobs:
 
       - name: A6) Install dependencies from committed lockfile
         if: steps.docs_check.outputs.present == 'true'
-        run: uv sync --frozen
+        run: uv sync --frozen # Use committed lockfile without updating it.
         # WHY: Install dependencies from the committed uv.lock without updating it.
 
       - name: A7) Show tool versions
@@ -146,8 +164,9 @@ jobs:
         # WHY: Version output makes deployment logs easier to debug when tools change.
 
       # ============================================================
-      # === B) BUILD: Build docs ===
+      # === STEPS: BUILD DOCS ===
       # ============================================================
+
       - name: B1) Build docs with Zensical
         if: steps.docs_check.outputs.present == 'true'
         run: uv run python -m zensical build
@@ -168,7 +187,7 @@ jobs:
         #      configures a different output directory.
 
       # ============================================================
-      # === B (OPTIONAL): Add marimo notebooks to the site ===
+      # === STEPS: CREATE MARIMO NOTEBOOKS (IF AVAILABLE) ===
       # ============================================================
       # WHY: A marimo notebook can run Python in the browser (WebAssembly).
       #      It is an advanced extra, so it must never block the docs.
@@ -177,7 +196,7 @@ jobs:
       #      at /<file name>/ on the docs site (app.py -> /app/).
       # OBS: Files in a public/ folder next to a notebook are bundled with it.
 
-      - name: B3) Export marimo notebooks (skipped with a warning if one fails)
+      - name: C1) Export marimo notebooks (skipped with a warning if one fails)
         if: steps.docs_check.outputs.present == 'true'
         run: |
           if ! grep -q '"marimo' pyproject.toml; then
@@ -201,7 +220,7 @@ jobs:
         # WHY: --all-groups installs marimo whether it is a dependency or in a group.
         # WHY: --no-sandbox uses the project environment and never stops to ask.
 
-      - name: B4) Upload Pages artifact
+      - name: C2) Upload Pages artifact
         if: steps.docs_check.outputs.present == 'true'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
@@ -235,7 +254,7 @@ jobs:
 
     steps:
       # ============================================================
-      # === D) Deploy docs ===
+      # === STEPS: DOCS DEPLOY ===
       # ============================================================
 
       - name: D1) Allow artifact availability to propagate

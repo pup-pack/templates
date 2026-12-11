@@ -58,17 +58,23 @@ Follow these steps exactly when creating a new release.
 
 ### Task 2. Update and Validate
 
-Run each command from the repository root.
+Recommended on Windows. Keep tools updated and check Markdown (requires extra tooling).
 
 ```shell
-# Recommended: Keep uv current
-uv self update
-
-# Recommended on Windows: Keep git current
 git update-git-for-windows
+uv self update
+uvx pup-clean@latest
+uvx pup-clean@latest --delete
+npx markdownlint-cli2 --fix
+```
 
-# Update GitHub Actions and pin all action references to immutable SHAs.
-# Run once per workflow folder (this repo and every template layer).
+Required. Update GitHub Actions and
+pin all action references to specific vx.y.z SHAs.
+Then audit the resulting GitHub configuration
+for security findings.
+Informational/ignored and some suppressed are fine.
+
+```shell
 uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
 uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL/.github/workflows
 uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL-PY/.github/workflows
@@ -76,18 +82,25 @@ uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL-PY-SRC/.github
 uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL-PY-SRC-PYPI/.github/workflows
 uvx gha-tools@latest autoupdate --pin=all -s specific --write templates/workflows
 
-# Then audit every workflow folder for security findings
 uvx zizmor@latest .github/ ALL/.github/ ALL-PY/.github/ ALL-PY-SRC/.github/ ALL-PY-SRC-PYPI/.github/ templates/workflows/
-# one informational/ignored and some suppressed are still fine
-
-# Validate CITATION
-uvx cffconvert --validate
-
-# Recommended, requires Node.js
-npx markdownlint-cli2 --fix
 ```
 
 When a new layer adds a `.github/workflows` folder, add it to both lists above.
+
+Always last. Get situated for release.
+If Mac/linux, use `bash sit.sh`.
+
+```shell
+./sit.ps1
+uvx cffconvert --validate
+uvx --with packaging validate-pyproject pyproject.toml
+```
+
+Preview documentation. Visit <http://localhost:8000>. Hit CTRL+c to quit.
+
+```shell
+uv run python -m zensical serve
+```
 
 ### Task 3. Commit, push, tag
 
@@ -106,7 +119,14 @@ git tag vX.Y.Z -m "X.Y.Z"
 git push origin vX.Y.Z
 ```
 
-## Only As Needed (delete a tag)
+### Task 4. Verify Publication
+
+Verify that the Actions succeeded.
+
+## Delete an Incorrect Tag (Only As Needed)
+
+Use only to correct an erroneous tag, not to retry a failed workflow.
+Do not reuse versions already published to PyPI or archived by Zenodo.
 
 ```shell
 git tag -d vX.Z.Y
