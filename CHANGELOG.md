@@ -82,24 +82,17 @@ uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL-PY-SRC/.github
 uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL-PY-SRC-PYPI/.github/workflows
 uvx gha-tools@latest autoupdate --pin=all -s specific --write templates/workflows
 
-uvx zizmor@latest .github/ ALL/.github/ ALL-PY/.github/ ALL-PY-SRC/.github/ ALL-PY-SRC-PYPI/.github/ templates/workflows/
+uvx zizmor@latest .github/
+uvx zizmor@latest ALL/.github/
+uvx zizmor@latest ALL-PY/.github/
+uvx zizmor@latest ALL-PY-SRC/.github/
+uvx zizmor@latest ALL-PY-SRC-PYPI/.github/
 ```
 
 When a new layer adds a `.github/workflows` folder, add it to both lists above.
 
-Always last. Get situated for release.
-If Mac/linux, use `bash sit.sh`.
-
 ```shell
-./sit.ps1
 uvx cffconvert --validate
-uvx --with packaging validate-pyproject pyproject.toml
-```
-
-Preview documentation. Visit <http://localhost:8000>. Hit CTRL+c to quit.
-
-```shell
-uv run python -m zensical serve
 ```
 
 ### Task 3. Commit, push, tag

@@ -4,7 +4,9 @@
 # Updated: 2026-12-11
 #
 # WHY: Continuous Integration (CI) ensures repository hygiene,
-#      Python correctness, testing, and documentation builds.
+#      dependency validation, and documentation builds.
+# REQ: This workflow is for projects that use Python and Zensical for documentation sites.
+# REQ: This workflow is NOT for projects that have Python src and test folders.
 # REQ: CI MUST NOT introduce rules that are not reproducible locally.
 # OBS: CI validates only; it never persists file changes or deploys docs.
 # OBS: yamllint config lives at .github/.yamllint.yml (not repo root).
@@ -66,7 +68,7 @@ jobs:
       # ============================================================
 
       - name: A1) Checkout repository code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false # WHY: Subsequent steps do not need Git credentials.
           # WHY: Required so all subsequent steps can access repo files.
@@ -92,7 +94,6 @@ jobs:
         run: |
           uv --version
           uv run python --version
-          uv run python -m ruff --version
           if [ -f "zensical.toml" ]; then
             uv run python -m zensical --version
           fi
@@ -118,6 +119,19 @@ jobs:
         run: uvx "validate-pyproject[all]" pyproject.toml
         # WHY: Catch malformed project metadata before downstream CI or release work.
 
+      - name: B2) Audit locked Python dependencies
+        id: dependency_audit
+        run: uv audit --frozen
+        continue-on-error: true
+        # WHY: Surface dependency advisories without blocking other checks.
+        # OBS: Reproduce locally with uv audit --frozen.
+
+      - name: B3) Flag an unsuccessful dependency audit
+        if: steps.dependency_audit.outcome == 'failure'
+        run: echo "::warning::Dependency audit found an issue or could not complete. See B2."
+        # WHY: Provide a clear warning when the dependency audit fails.
+        # OBS: This does not fail the workflow.
+
       # ============================================================
       # === STEPS: DOCS BUILD, NO DEPLOYMENT ===
       # ============================================================
@@ -127,9 +141,10 @@ jobs:
           if [ -f "zensical.toml" ]; then
             uv run python -m zensical build
           else
-            echo "No zensical.toml found; skipping docs build."
+            echo "::notice title=Docs build skipped::To build docs, add zensical.toml to the project root folder."
+            echo "Docs build skipped. To build docs, add zensical.toml to the project root folder." >> "$GITHUB_STEP_SUMMARY"
           fi
         # WHY: Confirm documentation builds without errors.
         # OBS: This workflow builds only; deployment is handled separately.
-        # OBS: Conditional on zensical.toml so this workflow remains reusable
-        #      across src-layout Python repos that do not require documentation.
+        # OBS: Skip with a clear notice when the project has no docs yet.
+        # OBS: Projects do not need a src/ Python application.
