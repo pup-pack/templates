@@ -1,7 +1,7 @@
 # ============================================================
 # .github/workflows/release-on-tag.yml (ALL-REPOS)
 # ============================================================
-# Updated: 2026-12-11
+# Updated: 2026-12-15
 #
 # WHAT: Publish GitHub Releases for significant version tags.
 #
@@ -48,7 +48,7 @@ jobs:
       # ============================================================
 
       - name: A1) Checkout repository code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
         # WHY: Required so all subsequent steps can access repo files.
