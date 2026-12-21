@@ -59,6 +59,7 @@
 .python-version  text eol=lf
 CODEOWNERS       text eol=lf
 LICENSE          text eol=lf
+NOTICE           text eol=lf
 uv.lock          text eol=lf
 
 

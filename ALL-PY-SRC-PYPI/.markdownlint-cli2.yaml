@@ -59,6 +59,7 @@ ignores:
 
   # WHY: Extensionless repository metadata files are not authored Markdown.
   - "LICENSE"
+  - "NOTICE"
   - "CODEOWNERS"
   - ".github/CODEOWNERS"
   - "**/CODEOWNERS"

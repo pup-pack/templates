@@ -87,6 +87,11 @@ indent_style = space
 indent_size = 2
 indent_style = space
 
+[NOTICE]
+# WHY: NOTICE text should remain plain, stable, and editor-neutral.
+indent_size = 2
+indent_style = space
+
 
 # === Build systems ===
 
