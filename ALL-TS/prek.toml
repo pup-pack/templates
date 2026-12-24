@@ -1,7 +1,10 @@
 # ============================================================
+# SHARED STANDARD: DO NOT EDIT WITHOUT EXPLICIT AUTHORIZATION
+# SOURCE: https://github.com/pup-pack/templates
+# ============================================================
 # prek.toml (ALL-TS-REPOS)
 # ============================================================
-# Updated: 2026-10-09
+# Updated: 2026-12-23
 #
 # REQ: Professional TypeScript projects SHOULD include Git hooks.
 # WHY: Catch common problems before they become part of the project.
