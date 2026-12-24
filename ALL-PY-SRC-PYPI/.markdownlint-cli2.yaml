@@ -34,6 +34,10 @@ ignores:
   - "node_modules/**"
   - "**/node_modules/**"
 
+  # WHY: Lean build output and downloaded packages are not authored Markdown.
+  - ".lake/**"
+  - "**/.lake/**"
+
   # WHY: Build and distribution output is generated.
   - "build/**"
   - "**/build/**"
