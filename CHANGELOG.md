@@ -11,6 +11,14 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Added
+
+- `ALL-LEAN` layer with `ci-lean.yml`, `rel.ps1`, and `.markdownlint-cli2.yaml`
+  for SE Lean repositories.
+- `ALL-IF-PRESENT` folder for files that `pup-up` updates only in repositories
+  that already have them.
+- Workflow to check that template files kept in more than one layer match.
+
 ---
 
 ## [0.1.0] - 2026-12-06
@@ -80,6 +88,7 @@ uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL/.github/workfl
 uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL-PY/.github/workflows
 uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL-PY-SRC/.github/workflows
 uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL-PY-SRC-PYPI/.github/workflows
+uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL-LEAN/.github/workflows
 uvx gha-tools@latest autoupdate --pin=all -s specific --write templates/workflows
 
 uvx zizmor@latest .github/
@@ -87,6 +96,7 @@ uvx zizmor@latest ALL/.github/
 uvx zizmor@latest ALL-PY/.github/
 uvx zizmor@latest ALL-PY-SRC/.github/
 uvx zizmor@latest ALL-PY-SRC-PYPI/.github/
+uvx zizmor@latest ALL-LEAN/.github/
 ```
 
 When a new layer adds a `.github/workflows` folder, add it to both lists above.

@@ -25,7 +25,11 @@ ALL
 ALL-PY
 ALL-PY-SRC
 ALL-PY-SRC-PYPI
+ALL-LEAN
 ```
+
+`ALL-IF-PRESENT` is different: `pup-up` updates its files only in repositories
+that already have them, and never adds them.
 
 ## Requirements
 
@@ -69,6 +73,7 @@ uvx gha-tools@latest autoupdate --pin=all --write ALL/.github/workflows
 uvx gha-tools@latest autoupdate --pin=all --write ALL-PY/.github/workflows
 uvx gha-tools@latest autoupdate --pin=all --write ALL-PY-SRC/.github/workflows
 uvx gha-tools@latest autoupdate --pin=all --write ALL-PY-SRC-PYPI/.github/workflows
+uvx gha-tools@latest autoupdate --pin=all --write ALL-LEAN/.github/workflows
 
 # Then audit the resulting GitHub configuration for security findings
 uvx zizmor@latest .github/
@@ -76,12 +81,14 @@ uvx zizmor@latest ALL/.github/
 uvx zizmor@latest ALL-PY/.github/
 uvx zizmor@latest ALL-PY-SRC/.github/
 uvx zizmor@latest ALL-PY-SRC-PYPI/.github/
+uvx zizmor@latest ALL-LEAN/.github/
 
 uvx zizmor@latest --fix=all .github/
 uvx zizmor@latest --fix=all ALL/.github/
 uvx zizmor@latest --fix=all ALL-PY/.github/
 uvx zizmor@latest --fix=all ALL-PY-SRC/.github/
 uvx zizmor@latest --fix=all ALL-PY-SRC-PYPI/.github/
+uvx zizmor@latest --fix=all ALL-LEAN/.github/
 ```
 
 ### Git add-commit-push to GitHub

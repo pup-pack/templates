@@ -1,0 +1,37 @@
+# ============================================================
+# .github/workflows/check-copies.yml
+# ============================================================
+# Updated: 2026-12-23
+#
+# WHY: Some template files appear in more than one layer.
+#      Every copy must match, or repositories get different versions.
+# REQ: Change every copy together.
+
+name: Check Template Copies
+
+on:
+  push:
+    branches: [main] # WHY: Run when pushing to main branch.
+  pull_request:
+    branches: [main] # WHY: Run on pull requests targeting main branch.
+  workflow_dispatch: # WHY: Allow manual triggering from Actions tab.
+
+permissions: # WHY: Use least privileges required.
+  contents: read
+
+jobs:
+  check-copies:
+    name: Check copies match
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: A1) Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # WHY: Later steps do not push.
+
+      - name: A2) Compare .markdownlint-cli2.yaml copies
+        run: |
+          cmp ALL-PY-SRC-PYPI/.markdownlint-cli2.yaml ALL-IF-PRESENT/.markdownlint-cli2.yaml
+          cmp ALL-PY-SRC-PYPI/.markdownlint-cli2.yaml ALL-LEAN/.markdownlint-cli2.yaml
