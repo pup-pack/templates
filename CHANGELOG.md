@@ -95,20 +95,11 @@ for security findings.
 Informational/ignored and some suppressed are fine.
 
 ```shell
-uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
-uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL/.github/workflows
-uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL-PY/.github/workflows
-uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL-PY-SRC/.github/workflows
-uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL-PY-SRC-PYPI/.github/workflows
-uvx gha-tools@latest autoupdate --pin=all -s specific --write ALL-LEAN/.github/workflows
-uvx gha-tools@latest autoupdate --pin=all -s specific --write templates/workflows
+$env:GITHUB_TOKEN = gh auth token
 
-uvx zizmor@latest .github/
-uvx zizmor@latest ALL/.github/
-uvx zizmor@latest ALL-PY/.github/
-uvx zizmor@latest ALL-PY-SRC/.github/
-uvx zizmor@latest ALL-PY-SRC-PYPI/.github/
-uvx zizmor@latest ALL-LEAN/.github/
+uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows ALL/.github/workflows ALL-PY/.github/workflows ALL-PY-SRC/.github/workflows ALL-PY-SRC-PYPI/.github/workflows ALL-LEAN/.github/workflows templates/workflows
+
+uvx zizmor@latest .github/ ALL/.github/ ALL-PY/.github/ ALL-PY-SRC/.github/ ALL-PY-SRC-PYPI/.github/ ALL-LEAN/.github/
 ```
 
 When a new layer adds a `.github/workflows` folder, add it to both lists above.
