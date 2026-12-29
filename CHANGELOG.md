@@ -18,6 +18,8 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - `ALL-IF-PRESENT` folder for files that `pup-up` updates only in repositories
   that already have them.
 - Workflow to check that template files kept in more than one layer match.
+- `prek.toml` in the `ALL` layer, so that every repository has Git hooks.
+  Python and TypeScript layers keep their own.
 
 ---
 
