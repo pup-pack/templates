@@ -21,6 +21,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - `prek.toml` in the `ALL` layer, so that every repository has Git hooks.
   Python and TypeScript layers keep their own.
 
+### Changed
+
+- Dependabot opens one pull request for all GitHub Actions updates in a repository.
+
 ---
 
 ## [0.1.0] - 2026-12-06
