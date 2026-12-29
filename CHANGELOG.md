@@ -24,6 +24,7 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 ### Changed
 
 - Dependabot opens one pull request for all GitHub Actions updates in a repository.
+- `deploy-zensical.yml` uses no caches, so that old files are never published.
 
 ---
 
@@ -80,6 +81,11 @@ uv self update
 uvx pup-clean@latest
 uvx pup-clean@latest --delete
 npx markdownlint-cli2 --fix
+
+# check complexity; no output is good C or below is good
+uvx radon cc src -s -a -n C
+uvx radon cc src -s -a
+uvx radon mi src -s
 ```
 
 Required. Update GitHub Actions and
