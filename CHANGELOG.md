@@ -26,6 +26,7 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - Dependabot opens one pull request for all GitHub Actions updates in a repository.
 - `deploy-zensical.yml` uses no caches, so that old files are never published.
 - `sbom.yml` uploads four plain JSON files instead of zip files.
+- `sit.ps1` and `sit.sh` in `ALL-PY-SRC` stop when `ty check` finds type errors.
 
 ---
 
