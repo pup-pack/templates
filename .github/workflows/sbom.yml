@@ -4,7 +4,7 @@
 # ============================================================
 # .github/workflows/sbom.yml (ALL-REPOS)
 # ============================================================
-# Updated: 2026-12-11
+# Updated: 2026-12-30
 #
 # REQ: Generate Software Bills of Materials (SBOMs), which
 #      inventory software components and dependencies.
@@ -24,8 +24,8 @@
 # The SPDX SBOM is also submitted to GitHub's Dependency Graph so
 # GitHub can associate the detected dependencies with this repository.
 #
-# HOW: Find generated SBOMs and generator records in the
-#      workflow run's Artifacts section.
+# HOW: Find four JSON files in the workflow run's Artifacts section:
+#      two SBOMs and a generator record for each.
 #
 # OBS: SBOMs inventory components. Vulnerability detection and
 #      exploitability assessment are separate analyses.
@@ -34,6 +34,7 @@
 # ============================================================
 # === ACTIONS TAB NAME FOR THIS WORKFLOW ===
 # ============================================================
+
 name: SBOM
 
 # ============================================================
@@ -74,6 +75,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+
       # ============================================================
       # === STEPS: ASSEMBLE ===
       # ============================================================
@@ -81,13 +83,14 @@ jobs:
       - name: A1) Checkout repository code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: false
+          persist-credentials: false # WHY: Subsequent steps do not need Git credentials.
         # WHY: Syft must inspect the checked-out repository and its
         # dependency metadata to construct the SBOM.
 
       # ============================================================
       # === STEPS: BUILD SBOM ARTIFACTS ===
       # ============================================================
+
       - name: B1) Generate SPDX JSON SBOM
         uses: step-security/sbom-action@99ff15a58bde04a418382ee29de5e7550e06dc07 # v0.24.4
         with:
@@ -95,9 +98,10 @@ jobs:
           format: spdx-json
           artifact-name: sbom.spdx.json
           output-file: ${{ runner.temp }}/sbom.spdx.json
+          upload-artifact: false # WHY: This action can only upload a zip; see step C1.
           dependency-snapshot: true
         # WHY: SPDX is GitHub's native SBOM export format.
-        # The generated file is uploaded as a workflow artifact.
+        # Step C1 uploads the generated file as a workflow artifact.
         # dependency-snapshot=true also submits the detected dependency
         # inventory to GitHub's Dependency Graph.
 
@@ -108,6 +112,7 @@ jobs:
           format: cyclonedx-json
           artifact-name: sbom.cdx.json
           output-file: ${{ runner.temp }}/sbom.cdx.json
+          upload-artifact: false # WHY: This action can only upload a zip; see step C2.
         # WHY: CycloneDX is commonly used by vulnerability-management,
         # SBOM, VEX, and software-supply-chain security tooling.
         # Keeping both formats provides interoperable examples without
@@ -144,24 +149,41 @@ jobs:
         # scan does not catalog the first output.
 
       # ============================================================
-      # === STEPS: PUBLISH GENERATOR RECORDS ===
+      # === STEPS: PUBLISH SBOMS AND GENERATOR RECORDS ===
       # ============================================================
+      # WHY: Four separate JSON files are easier to inspect than zip files.
+      # OBS: With archive: false, each step uploads one file,
+      # and the file name becomes the artifact name.
 
-      - name: C1) Upload the SPDX generator record
+      - name: C1) Upload the SPDX SBOM
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: sbom.spdx.generator.json
+          path: ${{ runner.temp }}/sbom.spdx.json
+          archive: false # WHY: Upload the JSON file itself, not a zip.
+          if-no-files-found: error
+
+      - name: C2) Upload the CycloneDX SBOM
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ runner.temp }}/sbom.cdx.json
+          archive: false
+          if-no-files-found: error
+
+      - name: C3) Upload the SPDX generator record
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
           path: ${{ runner.temp }}/sbom.spdx.generator.json
+          archive: false
           if-no-files-found: warn
 
-      - name: C2) Upload the CycloneDX generator record
+      - name: C4) Upload the CycloneDX generator record
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: sbom.cdx.generator.json
           path: ${{ runner.temp }}/sbom.cdx.generator.json
+          archive: false
           if-no-files-found: warn
 
-      - name: C3) Remove temporary files
-        if: always()
+      - name: C5) Remove temporary files
+        if: always() # WHY: Remove temporary files even if generation or upload fails.
         shell: bash
         run: rm -f "$RUNNER_TEMP"/sbom.spdx.json "$RUNNER_TEMP"/sbom.cdx.json "$RUNNER_TEMP"/sbom.*.generator.json
