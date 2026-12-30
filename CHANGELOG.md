@@ -78,6 +78,8 @@ Recommended on Windows. Keep tools updated and check Markdown (requires extra to
 ```shell
 git update-git-for-windows
 uv self update
+
+$env:GITHUB_TOKEN = gh auth token
 uvx pup-clean@latest
 uvx pup-clean@latest --delete
 npx markdownlint-cli2 --fix
@@ -96,6 +98,7 @@ Informational/ignored and some suppressed are fine.
 
 ```shell
 $env:GITHUB_TOKEN = gh auth token
+uvx pup-up@latest --write
 
 uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows ALL/.github/workflows ALL-PY/.github/workflows ALL-PY-SRC/.github/workflows ALL-PY-SRC-PYPI/.github/workflows ALL-LEAN/.github/workflows templates/workflows
 
