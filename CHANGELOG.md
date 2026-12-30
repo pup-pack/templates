@@ -25,6 +25,7 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 - Dependabot opens one pull request for all GitHub Actions updates in a repository.
 - `deploy-zensical.yml` uses no caches, so that old files are never published.
+- `sbom.yml` uploads four plain JSON files instead of zip files.
 
 ---
 
@@ -138,8 +139,8 @@ Use only to correct an erroneous tag, not to retry a failed workflow.
 Do not reuse versions already published to PyPI or archived by Zenodo.
 
 ```shell
-git tag -d vX.Z.Y
-git push origin :refs/tags/vX.Z.Y
+git tag -d vX.Y.Z
+git push origin :refs/tags/vX.Y.Z
 ```
 
 ## Links
