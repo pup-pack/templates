@@ -24,6 +24,8 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - Recommendations in `.pytest.toml` and `.ruff.toml` from the
   [Scientific Python Development Guide](https://learn.scientific-python.org/development/)
   for maintaining professional Python projects.
+- `pre-release.yml` and `release-pypi.yml` attach SPDX and CycloneDX SBOMs
+  to each GitHub Release.
 
 ### Changed
 
@@ -134,10 +136,10 @@ git push origin vX.Y.Z
 ```
 
 ```shell
-uvx pup-check@latest
+uvx cffconvert --validate
 if ($LASTEXITCODE -ne 0) { throw "Repository validation failed" }
 
-$version = uv run --no-sync python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])"
+$version = (Select-String -Path CITATION.cff -Pattern '^version:\s*"?([^"\s]+)').Matches.Groups[1].Value
 if ($LASTEXITCODE -ne 0 -or -not $version) { throw "Cannot read project version" }
 
 $tag = "v$version"
