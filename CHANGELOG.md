@@ -1,6 +1,7 @@
 # Changelog
 
-<!-- markdownlint-disable MD024 -->
+<!-- markdownlint-disable MD013 (long line) -->
+<!-- markdownlint-disable MD024 (repeated sections) -->
 
 All notable changes to this project will be documented in this file.
 
@@ -115,19 +116,33 @@ uvx cffconvert --validate
 
 ### Task 3. Commit, push, tag
 
-Review the changes (especially action SHA changes), then:
-
 ```shell
 git add .
 git commit -m "Prepare X.Y.Z"
 git push -u origin main
 ```
 
-Verify actions run on GitHub. After success:
+Verify actions run on GitHub. After success
+the following commands are the equivalent of:
 
 ```shell
 git tag vX.Y.Z -m "X.Y.Z"
 git push origin vX.Y.Z
+```
+
+```shell
+uvx pup-check@latest
+if ($LASTEXITCODE -ne 0) { throw "Repository validation failed" }
+
+$version = uv run --no-sync python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])"
+if ($LASTEXITCODE -ne 0 -or -not $version) { throw "Cannot read project version" }
+
+$tag = "v$version"
+
+git tag -a $tag -m $version
+if ($LASTEXITCODE -ne 0) { throw "Tag creation failed" }
+
+git push origin $tag
 ```
 
 ### Task 4. Verify Publication
@@ -149,4 +164,5 @@ git push origin :refs/tags/vX.Y.Z
 [Unreleased]: https://github.com/pup-pack/templates/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/pup-pack/templates/releases/tag/v0.1.0
 
-<!-- markdownlint-enable MD024 -->
+<!-- markdownlint-enable MD013 (long line) -->
+<!-- markdownlint-enable MD024 (repeated sections) --> -->
