@@ -21,6 +21,9 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - Workflow to check that template files kept in more than one layer match.
 - `prek.toml` in the `ALL` layer, so that every repository has Git hooks.
   Python and TypeScript layers keep their own.
+- Recommendations in `.pytest.toml` and `.ruff.toml` from the
+  [Scientific Python Development Guide](https://learn.scientific-python.org/development/)
+  for maintaining professional Python projects.
 
 ### Changed
 
