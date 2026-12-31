@@ -106,7 +106,9 @@ Informational/ignored and some suppressed are fine.
 
 ```shell
 $env:GITHUB_TOKEN = gh auth token
-uvx pup-up@latest --write
+
+# Special path for templates repo only
+uvx pup-up@latest --templates-path . --write
 
 uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows ALL/.github/workflows ALL-PY/.github/workflows ALL-PY-SRC/.github/workflows ALL-PY-SRC-PYPI/.github/workflows ALL-LEAN/.github/workflows templates/workflows
 

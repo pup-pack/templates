@@ -115,3 +115,8 @@ git push -u origin main
 ## License
 
 [MIT](LICENSE)
+
+## PUP Pack
+
+This template repository is part of the
+[Professional Upkeep of Projects (PUP) tools](https://github.com/pup-pack).
