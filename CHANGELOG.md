@@ -26,6 +26,8 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   for maintaining professional Python projects.
 - `CONTRIBUTING.md` in `ALL-PY` and `ALL-PY-SRC`, with the setup steps and the
   optional `uvx pup-sit@latest` command.
+- Note in template file headers on how to keep local changes: add CUSTOM to the
+  file name line, and `pup-up` skips updates to that file.
 - `pre-release.yml` and `release-pypi.yml` attach SPDX and CycloneDX SBOMs
   to each GitHub Release.
 
