@@ -31,6 +31,8 @@ ALL-LEAN
 `ALL-IF-PRESENT` is different: `pup-up` updates its files only in repositories
 that already have them, and never adds them.
 
+See the [Template Reference](REFERENCE.md) for what each file does.
+
 ## Requirements
 
 Nothing is required to use the template files manually.
@@ -62,6 +64,15 @@ git clone https://github.com/pup-pack/templates
 
 cd templates
 code .
+```
+
+### Update the Template Reference
+
+[REFERENCE.md](REFERENCE.md) is made from the notes in the template headers.
+Make it again after changing a template.
+
+```shell
+uv run tools/make_reference.py
 ```
 
 ### Add SHAs to Actions and Check

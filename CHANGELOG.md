@@ -30,6 +30,8 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   file name line, and `pup-up` skips updates to that file.
 - `pre-release.yml` and `release-pypi.yml` attach SPDX and CycloneDX SBOMs
   to each GitHub Release.
+- `REFERENCE.md`, made from the template headers, says what each template does.
+  A GitHub Actions check fails when it is out of date.
 
 ### Changed
 
@@ -126,6 +128,9 @@ uvx zizmor@latest .github/ ALL/.github/ ALL-PY/.github/ ALL-PY-SRC/.github/ ALL-
 When a new layer adds a `.github/workflows` folder, add it to both lists above.
 
 ```shell
+# Update the template reference.
+uv run tools/make_reference.py
+
 uvx cffconvert --validate
 ```
 
