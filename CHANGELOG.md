@@ -24,6 +24,8 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - Recommendations in `.pytest.toml` and `.ruff.toml` from the
   [Scientific Python Development Guide](https://learn.scientific-python.org/development/)
   for maintaining professional Python projects.
+- `CONTRIBUTING.md` in `ALL-PY` and `ALL-PY-SRC`, with the setup steps and the
+  optional `uvx pup-sit@latest` command.
 - `pre-release.yml` and `release-pypi.yml` attach SPDX and CycloneDX SBOMs
   to each GitHub Release.
 
@@ -32,7 +34,11 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - Dependabot opens one pull request for all GitHub Actions updates in a repository.
 - `deploy-zensical.yml` uses no caches, so that old files are never published.
 - `sbom.yml` uploads four plain JSON files instead of zip files.
-- `sit.ps1` and `sit.sh` in `ALL-PY-SRC` stop when `ty check` finds type errors.
+
+### Removed
+
+- `sit.ps1` and `sit.sh`. Use `uvx pup-sit@latest`, which works the same on
+  Windows, macOS, and Linux.
 
 ---
 
