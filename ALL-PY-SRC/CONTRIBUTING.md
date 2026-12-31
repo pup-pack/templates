@@ -7,6 +7,7 @@ CONTRIBUTING.md (ALL-PY-SRC-REPOS)
 REQ: To keep local changes, add CUSTOM to the line above.
      pup-up will then skip updates to this file.
 ============================================================
+WHAT: How to set up the project, check changes, and contribute.
 -->
 
 # Contributing
