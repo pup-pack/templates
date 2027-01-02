@@ -32,6 +32,7 @@ ALL-LEAN
 that already have them, and never adds them.
 
 See the [Template Reference](REFERENCE.md) for what each file does.
+See [Silent Helpers](docs/silent-helpers.md) for why professionals use them.
 
 ## Requirements
 

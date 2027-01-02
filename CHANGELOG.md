@@ -32,6 +32,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   to each GitHub Release.
 - `REFERENCE.md`, made from the template headers, says what each template does.
   A GitHub Actions check fails when it is out of date.
+- `docs/silent-helpers.md` explains which files help with what, and why professionals
+  use them, including line endings.
+- `data/` has the file descriptions and example repositories from the
+  Professional Python Project Explainer, which this repository replaces.
 
 ### Changed
 
