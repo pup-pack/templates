@@ -25,7 +25,7 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   [Scientific Python Development Guide](https://learn.scientific-python.org/development/)
   for maintaining professional Python projects.
 - `CONTRIBUTING.md` in `ALL-PY` and `ALL-PY-SRC`, with the setup steps and the
-  optional `uvx pup-sit@latest` command.
+  optional `pup-sit` commands: a preview, then `--write` to make the changes.
 - Note in template file headers on how to keep local changes: add CUSTOM to the
   file name line, and `pup-up` skips updates to that file.
 - `pre-release.yml` and `release-pypi.yml` attach SPDX and CycloneDX SBOMs
@@ -41,7 +41,7 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Removed
 
-- `sit.ps1` and `sit.sh`. Use `uvx pup-sit@latest`, which works the same on
+- `sit.ps1` and `sit.sh`. Use `uvx pup-sit@latest --write`, which works the same on
   Windows, macOS, and Linux.
 
 ---

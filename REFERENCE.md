@@ -1,6 +1,6 @@
 # Template Reference
 
-<!-- Made by tools/make_reference.py. Do not edit: change the template file instead. -->
+<!-- Made by tools/make_reference.py. Do not edit: change the template instead. -->
 
 What each template file does.
 Select a file name to see the file and the reasons for its settings.
@@ -12,7 +12,6 @@ When a file is in more than one section, the later section that applies is used.
 
 Layer: `ALL`. Applied to every repository.
 
-<!-- prettier-ignore -->
 | File | What It Does |
 | --- | --- |
 | [`.annotations/annotations.md`](ALL/.annotations/annotations.md) | This project uses structured annotations such as `WHY`, `REQ`, and `OBS` to explain decisions, requirements, and observations in code and configuration files. |
@@ -35,7 +34,6 @@ Layer: `ALL`. Applied to every repository.
 
 Layer: `ALL-PY`. Added when the repository has a `pyproject.toml`.
 
-<!-- prettier-ignore -->
 | File | What It Does |
 | --- | --- |
 | [`.github/workflows/ci-python-zensical.yml`](ALL-PY/.github/workflows/ci-python-zensical.yml) | Continuous Integration (CI) ensures repository hygiene, dependency validation, and documentation builds. |
@@ -50,7 +48,6 @@ Layer: `ALL-PY`. Added when the repository has a `pyproject.toml`.
 
 Layer: `ALL-PY-SRC`. Added when the repository has a `pyproject.toml` and a `src/` folder.
 
-<!-- prettier-ignore -->
 | File | What It Does |
 | --- | --- |
 | [`.github/workflows/ci-python-zensical.yml`](ALL-PY-SRC/.github/workflows/ci-python-zensical.yml) | Continuous Integration (CI) ensures repository hygiene, Python correctness, testing, and documentation builds. |
@@ -66,7 +63,6 @@ Layer: `ALL-PY-SRC`. Added when the repository has a `pyproject.toml` and a `src
 
 Layer: `ALL-PY-SRC-PYPI`. Added when `pyproject.toml` describes a package to publish on PyPI.
 
-<!-- prettier-ignore -->
 | File | What It Does |
 | --- | --- |
 | [`.github/workflows/pre-release.yml`](ALL-PY-SRC-PYPI/.github/workflows/pre-release.yml) | Validate tagged Python package artifacts and generate release SBOMs (Software Bills of Materials) before release. |
@@ -77,7 +73,6 @@ Layer: `ALL-PY-SRC-PYPI`. Added when `pyproject.toml` describes a package to pub
 
 Layer: `ALL-LEAN`. Added when the repository has the standard SE Lean files and folders.
 
-<!-- prettier-ignore -->
 | File | What It Does |
 | --- | --- |
 | [`.github/workflows/ci-lean.yml`](ALL-LEAN/.github/workflows/ci-lean.yml) | Builds the Lean project from its current source, then checks the compiled proofs, the axioms they use, and the project metadata. |
@@ -88,7 +83,6 @@ Layer: `ALL-LEAN`. Added when the repository has the standard SE Lean files and 
 
 Layer: `ALL-TS`. Copy these by hand. `pup-up` does not apply this layer.
 
-<!-- prettier-ignore -->
 | File | What It Does |
 | --- | --- |
 | [`prek.toml`](ALL-TS/prek.toml) | Catch common problems before they become part of the project. |
@@ -97,7 +91,6 @@ Layer: `ALL-TS`. Copy these by hand. `pup-up` does not apply this layer.
 
 Layer: `ALL-IF-PRESENT`. Updated only in repositories that already have the file. Any other section that has the file is used instead.
 
-<!-- prettier-ignore -->
 | File | What It Does |
 | --- | --- |
 | [`.markdownlint-cli2.yaml`](ALL-IF-PRESENT/.markdownlint-cli2.yaml) | Check authored Markdown while ignoring generated output, dependency directories, virtual environments, caches, and build artifacts. |

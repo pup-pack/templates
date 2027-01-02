@@ -94,7 +94,12 @@ git push -u origin main
 An optional command automates the environment preparation,
 quality checks, and validation steps described above.
 It works the same on Windows, macOS, and Linux.
+Commit or stash your changes first.
 
 ```shell
+# preview: list the commands without running them
 uvx pup-sit@latest
+
+# run the commands and change files
+uvx pup-sit@latest --write
 ```
